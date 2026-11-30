@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TacTicCube&trade; — A 3D Twist on a Classic</title>
-<meta name="description" content="TacTicCube is a colorful 3D tic-tac-toe game for the whole family, coming soon to iPhone, iPad, and Windows.">
-<meta property="og:title" content="TacTicCube™ — A 3D Twist on a Classic">
-<meta property="og:description" content="A colorful, three-dimensional twist on the classic tic-tac-toe — coming soon to iPhone, iPad, and Windows.">
+<title>TacTicCube&trade; — 5 Games. One Living 3D Cube.</title>
+<meta name="description" content="TacTicCube is a 3D puzzle game where kids build their own math problems and words on a cube they can spin and slice. 5 games in one, coming soon to iPhone, iPad, and Windows.">
+<meta property="og:title" content="TacTicCube™ — 5 Games. One Living 3D Cube.">
+<meta property="og:description" content="Build math problems and words on a 3D cube you can spin and slice. 5 games in one, coming soon to iPhone, iPad, and Windows.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tacticcubegame.com/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="TacTicCube™ — A 3D Twist on a Classic">
-<meta name="twitter:description" content="A colorful, three-dimensional twist on the classic tic-tac-toe — coming soon to iPhone, iPad, and Windows.">
+<meta name="twitter:title" content="TacTicCube™ — 5 Games. One Living 3D Cube.">
+<meta name="twitter:description" content="Build math problems and words on a 3D cube you can spin and slice. 5 games in one, coming soon to iPhone, iPad, and Windows.">
 <style>
   :root {
     --purple: #6c3fc5;
@@ -83,6 +83,10 @@
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1.25rem;
     margin-top: 1.5rem;
+  }
+  /* Four cards: two per row on wide screens, so none sits alone (2026-11-30). */
+  .features.pairs {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
   .feature {
     background: #f7f5fc;
@@ -241,7 +245,8 @@
 
 <div class="hero">
   <h1>TacTicCube&trade;</h1>
-  <p>A colorful, three-dimensional twist on the classic tic-tac-toe — rotate, slice, and outsmart your opponent on every side of the cube.</p>
+  <p><strong>5 Games. One Living 3D Cube.</strong></p>
+  <p>Build math problems and words on a cube you can spin, slice and see through — and finish yours before the A.I. finishes its own.</p>
   <div class="cube-row">
     <div class="mini-cube c1"></div>
     <div class="mini-cube c2"></div>
@@ -255,27 +260,57 @@
   <section>
     <h2>What is TacTicCube?</h2>
     <p>
-      TacTicCube takes the game you already know and turns it into a real 3D puzzle. Instead of one flat
-      grid, you're playing across a rotating cube — every face, every angle, every layer matters. Line up
-      your pieces before your opponent does, and challenge the built-in AI at a difficulty level that
-      grows with you. Playing with friends is coming soon!
+      TacTicCube is a 3D puzzle game where every move matters twice. Slide a numbered or lettered
+      miniCube into the cube, and the whole row moves with it. Use that push to build your goal, or to
+      knock apart the other player's. Spin the cube to see every side, and slice it open to see inside.
+      Playing with friends is coming soon!
     </p>
   </section>
 
   <section>
-    <h2>Built for the Whole Family</h2>
+    <h2>5 Games. One Cube.</h2>
     <div class="features">
       <div class="feature">
-        <h3>Easy to Learn</h3>
-        <p>If you know tic-tac-toe, you already know the rules — the cube just adds a whole new dimension of strategy.</p>
+        <h3>Tic Tac Toe 3D</h3>
+        <p>Get three X's in a row, in any direction, even straight through the cube.</p>
       </div>
       <div class="feature">
-        <h3>Play Your Way</h3>
-        <p>Multiple game modes and growth levels mean there's always a new challenge, whether you're 8 or 80.</p>
+        <h3>Sum-It-Up</h3>
+        <p>Make up your own adding problem, like 4+3, then build it on the cube.</p>
       </div>
       <div class="feature">
-        <h3>Giving Back</h3>
-        <p>TacTicCube is built around a referral program that shares real commissions — and gives back to charity by default.</p>
+        <h3>TakeAway</h3>
+        <p>Make up a take-away problem, like 9-5, and build it before the A.I. does.</p>
+      </div>
+      <div class="feature">
+        <h3>MathemaTic</h3>
+        <p>Add, take away, times or divide: your problem, your choice.</p>
+      </div>
+      <div class="feature">
+        <h3>WordFun</h3>
+        <p>Pick a word and spell it out across the cube.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why Parents and Teachers Like It</h2>
+    <div class="features pairs">
+      <div class="feature">
+        <h3>Practice That Feels Like Play</h3>
+        <p>Kids invent their own math problems and solve them before every match.</p>
+      </div>
+      <div class="feature">
+        <h3>Help Built In</h3>
+        <p>A &ldquo;?&rdquo; beside every choice, and counting pictures when an answer isn't right yet.</p>
+      </div>
+      <div class="feature">
+        <h3>Grows With Your Child</h3>
+        <p>A.I. levels from Seedling to Forest, and bigger cubes with Pro.</p>
+      </div>
+      <div class="feature">
+        <h3>Made for Kids</h3>
+        <p>No chat with strangers, a grown-up check before anything leaves the app, and a <a href="/kids-safety">Parent's Guide</a> that explains it all.</p>
       </div>
     </div>
   </section>
@@ -320,7 +355,7 @@
 
 <footer>
   <p>TacTicCube&trade; is a product of MoonLight Industries, LLC.</p>
-  <p>TacTicCube&trade;, TacTic WordFun&trade;, TacTic Sum-It-Up&trade;, TacTic Sum-It-Up XL&trade;, TacTic TakeAway&trade;, TacTic TakeAway XL&trade; and TacTic MathemaTic&trade; are trademarks of MoonLight Industries, LLC.</p>
+  <p>TacTicCube&trade;, TacTic WordFun&trade;, TacTic Sum-It-Up&trade;, TacTic TakeAway&trade; and TacTic MathemaTic&trade; are trademarks of MoonLight Industries, LLC.</p>
   <p><a href="/how-to-play">How to Play</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/kids-safety">Parent's Guide</a> · <a href="/faq">Q&amp;A</a> · <a href="/delete-request">Delete My Child's Data</a> · <a href="/helpdesk">Help Desk</a> · <a href="/about">About &amp; Contact</a></p>
   <p>© <span id="year">2026</span> MoonLight Industries, LLC. All rights reserved.</p>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
