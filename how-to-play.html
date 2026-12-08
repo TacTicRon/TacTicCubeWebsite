@@ -254,6 +254,114 @@
     border: 1px solid #ece7f7;
     box-shadow: 0 6px 18px rgba(31,26,46,0.10);
   }
+  /* SCREENSHOT FRAME (2026-12-08): a visitor tried to drag the cube in the Spin It picture.
+     Each screenshot now sits in a dark screen frame with a "Picture of the game" tag, so it
+     reads as a photo of a screen, not something to grab. */
+  .shot .screen {
+    position: relative;
+    background: var(--ink);
+    padding: 12px;
+    border-radius: 22px;
+    box-shadow: 0 8px 22px rgba(31,26,46,0.22);
+  }
+  .shot .screen img {
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  .shot .screen::before {
+    content: "Picture of the game";
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  /* TRY-IT CUBE (2026-12-08): a small real cube in the game's colors that visitors can drag,
+     the same way they spin it in the game. Plain CSS 3D + a few lines of script, no add-ons. */
+  .try-cube {
+    background: linear-gradient(180deg, #eaf3ff, #ffffff);
+    border: 2px solid #d8e6ff;
+    border-radius: 18px;
+    padding: 1rem 1rem 1.25rem;
+    margin: 1.25rem 0 1.75rem;
+    text-align: center;
+  }
+  .try-cube h3 {
+    margin: 0.2rem 0 0.1rem;
+    color: var(--purple);
+    font-size: 1.25rem;
+  }
+  .try-cube p { margin: 0 0 0.5rem; color: #6b6480; font-size: 0.98rem; }
+  .cube-stage {
+    --s: 56px;
+    height: calc(var(--s) * 5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    outline: none;
+  }
+  .cube-stage:active { cursor: grabbing; }
+  .cube-stage:focus-visible { box-shadow: 0 0 0 3px rgba(108,63,197,0.35); border-radius: 14px; }
+  .cube3d {
+    position: relative;
+    width: calc(var(--s) * 3);
+    height: calc(var(--s) * 3);
+    transform-style: preserve-3d;
+  }
+  .cube3d .side {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    background: #111;
+    backface-visibility: hidden;
+  }
+  .cube3d .side.front  { transform: rotateY(0deg)   translateZ(calc(var(--s) * 1.5)); --c: #e8262a; }
+  .cube3d .side.back   { transform: rotateY(180deg) translateZ(calc(var(--s) * 1.5)); --c: #ff8a1f; }
+  .cube3d .side.right  { transform: rotateY(90deg)  translateZ(calc(var(--s) * 1.5)); --c: #1f55ff; }
+  .cube3d .side.left   { transform: rotateY(-90deg) translateZ(calc(var(--s) * 1.5)); --c: #8a2be2; }
+  .cube3d .side.top    { transform: rotateX(90deg)  translateZ(calc(var(--s) * 1.5)); --c: #22c93a; }
+  .cube3d .side.bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) * 1.5)); --c: #ffd400; }
+  .cube3d .cell {
+    margin: 3px;
+    border-radius: 8px;
+    background: var(--c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cube3d .piece {
+    width: 78%;
+    height: 78%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: calc(var(--s) * 0.5);
+    line-height: 1;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .cube3d .piece.you { background: #fff; color: #000; border-radius: 5px; }
+  .cube3d .piece.tacoon { background: #000; color: #fff; border-radius: 50%; }
+  .try-legend { font-size: 0.9rem; color: #6b6480; margin-top: 0.4rem; }
+  @media (max-width: 480px) {
+    .cube-stage { --s: 46px; }
+  }
   .shot-placeholder {
     display: flex;
     align-items: center;
@@ -476,7 +584,7 @@
       <li>Tacoon's pieces are <strong>black circles</strong>.</li>
     </ul>
     <figure class="shot" id="shot-cube">
-      <img src="/images/how-to-play/cube.png" width="1000" height="637" loading="lazy" alt="A TacTic WordFun match. The big cube sits in the middle. Captain Cupcake's goal word FUN is at the top left, and Tacoon's goal word BEE is at the top right.">
+      <div class="screen"><img draggable="false" src="/images/how-to-play/cube.png" width="1000" height="637" loading="lazy" alt="A TacTic WordFun match. The big cube sits in the middle. Captain Cupcake's goal word FUN is at the top left, and Tacoon's goal word BEE is at the top right."></div>
       <figcaption>Captain Cupcake's goal word is FUN (top left). Tacoon is trying to spell BEE (top right).</figcaption>
     </figure>
     <p class="back-to-top"><a href="#topics">↑ Back to steps</a></p>
@@ -486,8 +594,16 @@
     <h2><span class="step-num">2</span>Spin It</h2>
     <p class="big-idea">Drag your finger to turn the cube.</p>
     <p>Look at every side before you move. A great move might be hiding around the corner!</p>
+    <div class="try-cube">
+      <h3>Try it! Drag the cube.</h3>
+      <p>Use your mouse or finger, just like in the game.</p>
+      <div class="cube-stage" id="try-cube-stage" tabindex="0" role="img" aria-label="A 3D TacTicCube you can turn. Drag it, or use the arrow keys.">
+        <div class="cube3d" id="try-cube"></div>
+      </div>
+      <p class="try-legend">White squares are your pieces. Black circles are Tacoon's. Can you find all of them?</p>
+    </div>
     <figure class="shot" id="shot-spin">
-      <img src="/images/how-to-play/spin.png" width="1000" height="637" loading="lazy" alt="The cube tipped to one side, with the message: Drag to look around the cube!">
+      <div class="screen"><img draggable="false" src="/images/how-to-play/spin.png" width="1000" height="637" loading="lazy" alt="The cube tipped to one side, with the message: Drag to look around the cube!"></div>
       <figcaption>Drag anywhere on the cube to spin it.</figcaption>
     </figure>
     <div class="tip"><strong>Peek inside:</strong> The <strong>Slice</strong> button pulls the layers apart so you can see the middle of the cube. <strong>Hide Blanks</strong> hides the empty miniCubes so only the pieces show. Tap the button again to put the cube back.</div>
@@ -505,7 +621,7 @@
     </ul>
     <p>When it's Tacoon's turn, his miniCube glows and its line shoves in too, so you can see where he's playing before his piece slides in.</p>
     <figure class="shot" id="shot-move">
-      <img src="/images/how-to-play/move.png" width="1000" height="637" loading="lazy" alt="A box of letters A to Z beside the cube, with a Cancel button at the bottom.">
+      <div class="screen"><img draggable="false" src="/images/how-to-play/move.png" width="1000" height="637" loading="lazy" alt="A box of letters A to Z beside the cube, with a Cancel button at the bottom."></div>
       <figcaption>In TacTic WordFun, a box of letters pops up. Pick one, or tap Cancel.</figcaption>
     </figure>
     <p class="back-to-top"><a href="#topics">↑ Back to steps</a></p>
@@ -564,7 +680,7 @@
       <li>5×5×5 cube: at least <strong>6</strong> pieces</li>
     </ul>
     <figure class="shot" id="shot-not-yet">
-      <img src="/images/how-to-play/not-yet.png" width="1000" height="637" loading="lazy" alt="The Not Yet! message: a piece can only be pushed out once that player has at least 4 pieces on the cube. Try a different miniCube.">
+      <div class="screen"><img draggable="false" src="/images/how-to-play/not-yet.png" width="1000" height="637" loading="lazy" alt="The Not Yet! message: a piece can only be pushed out once that player has at least 4 pieces on the cube. Try a different miniCube."></div>
       <figcaption>No problem! Just tap a different miniCube.</figcaption>
     </figure>
     <p class="back-to-top"><a href="#topics">↑ Back to steps</a></p>
@@ -583,7 +699,7 @@
     </ul>
     <p>Your goal can read from either end of the line. When you win, the winning line lights up.</p>
     <figure class="shot" id="shot-win">
-      <img src="/images/how-to-play/win.png" width="1000" height="637" loading="lazy" alt="F, U and N in a straight row on the cube. The box says Captain Cupcake wins!">
+      <div class="screen"><img draggable="false" src="/images/how-to-play/win.png" width="1000" height="637" loading="lazy" alt="F, U and N in a straight row on the cube. The box says Captain Cupcake wins!"></div>
       <figcaption>F-U-N in a straight line. Captain Cupcake wins!</figcaption>
     </figure>
     <div class="tip"><strong>Watch Tacoon!</strong> He's building his goal too. Sometimes the best move is one that blocks his line or pushes his piece out.</div>
@@ -622,7 +738,7 @@
     </div>
     <p>In the math games you solve your own problem first, just to check it. Then you build the <strong>problem itself</strong> in a line, not the answer.</p>
     <figure class="shot" id="shot-setup">
-      <img src="/images/how-to-play/setup.png" width="1000" height="637" loading="lazy" alt="The New Match screen: Game Mode TacTic WordFun, Cube Size 3x3x3, Growth Level Seedling, goal word CAT, and a Start Match button.">
+      <div class="screen"><img draggable="false" src="/images/how-to-play/setup.png" width="1000" height="637" loading="lazy" alt="The New Match screen: Game Mode TacTic WordFun, Cube Size 3x3x3, Growth Level Seedling, goal word CAT, and a Start Match button."></div>
       <figcaption>Pick your game, your cube, and how tricky Tacoon is.</figcaption>
     </figure>
     <p class="back-to-top"><a href="#topics">↑ Back to steps</a></p>
@@ -658,10 +774,92 @@
 <footer>
   <p>TacTicCube&trade; is a product of MoonLight Industries, LLC.</p>
   <p>TacTicCube&trade;, TacTic WordFun&trade;, TacTic Sum-It-Up&trade;, TacTic TakeAway&trade;, TacTic MathemaTic&trade; and Tacoon&trade; are trademarks of MoonLight Industries, LLC.</p>
-  <p><a href="/how-to-play">How to Play</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/kids-safety">Parent's Guide</a> · <a href="/faq">Q&amp;A</a> · <a href="/delete-request">Delete My Child's Data</a> · <a href="/helpdesk">Help Desk</a> · <a href="/about">About &amp; Contact</a></p>
+  <p><a href="/how-to-play">How to Play</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/kids-safety">Parent's Guide</a> · <a href="/faq">Q&amp;A</a> · <a href="/delete-request">Delete My Child's Data</a> · <a href="/helpdesk">Help Desk</a> · <a href="/contact">Contact Us</a> · <a href="/about">About &amp; Contact</a></p>
   <p>© <span id="year">2026</span> MoonLight Industries, LLC. All rights reserved.</p>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </footer>
+
+<script>
+  // TRY-IT CUBE: builds the 6 sides (9 miniCube faces each) and turns the cube with a drag,
+  // like the game's free look. Pieces sit on real miniCubes, so an edge piece shows on both
+  // sides it touches (F and U on front + top, Tacoon's B on front + right, E on right + back).
+  (function () {
+    var cube = document.getElementById('try-cube');
+    var stage = document.getElementById('try-cube-stage');
+    if (!cube || !stage || !window.DOMMatrix) { return; }
+
+    // [side, row, col, letter, owner]   rows top to bottom, columns left to right as seen
+    // when that side faces you. (Top: row 2 touches the front. Right/back: column 0 touches
+    // the front/right.)
+    var pieces = [
+      ['front', 0, 0, 'F', 'you'], ['front', 0, 1, 'U', 'you'],
+      ['top', 2, 0, 'F', 'you'],   ['top', 2, 1, 'U', 'you'], ['top', 1, 1, 'N', 'you'],
+      ['front', 2, 2, 'B', 'tacoon'], ['right', 2, 0, 'B', 'tacoon'],
+      ['right', 1, 2, 'E', 'tacoon'], ['back', 1, 0, 'E', 'tacoon']
+    ];
+    var sides = ['front', 'back', 'right', 'left', 'top', 'bottom'];
+    sides.forEach(function (name) {
+      var side = document.createElement('div');
+      side.className = 'side ' + name;
+      for (var i = 0; i < 9; i++) {
+        var cell = document.createElement('div');
+        cell.className = 'cell';
+        for (var p = 0; p < pieces.length; p++) {
+          var pc = pieces[p];
+          if (pc[0] === name && pc[1] * 3 + pc[2] === i) {
+            var piece = document.createElement('div');
+            piece.className = 'piece ' + pc[4];
+            piece.textContent = pc[3];
+            cell.appendChild(piece);
+          }
+        }
+        side.appendChild(cell);
+      }
+      cube.appendChild(side);
+    });
+
+    // Turn about the SCREEN's axes (not the cube's), so a drag always moves the cube the way
+    // the finger goes, whatever angle it is at. Same feel as the game.
+    var m = new DOMMatrix().rotateAxisAngle(1, 0, 0, -24).rotateAxisAngle(0, 1, 0, -35);
+    function apply() { cube.style.transform = m.toString(); }
+    function turn(dx, dy) {
+      var inc = new DOMMatrix().rotateAxisAngle(0, 1, 0, dx).rotateAxisAngle(1, 0, 0, -dy);
+      m = inc.multiply(m);
+      apply();
+    }
+    apply();
+
+    var dragging = false, lastX = 0, lastY = 0, touched = false;
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true; touched = true; lastX = e.clientX; lastY = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!dragging) { return; }
+      turn((e.clientX - lastX) * 0.5, (e.clientY - lastY) * 0.5);
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    function stop() { dragging = false; }
+    stage.addEventListener('pointerup', stop);
+    stage.addEventListener('pointercancel', stop);
+
+    // Arrow keys turn it too.
+    stage.addEventListener('keydown', function (e) {
+      var k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+      if (k) { touched = true; turn(k[0], k[1]); e.preventDefault(); }
+    });
+
+    // Until someone touches it, the cube turns slowly by itself so it's clearly alive.
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      (function idle() {
+        if (touched) { return; }
+        turn(0.25, 0);
+        requestAnimationFrame(idle);
+      })();
+    }
+  })();
+</script>
 
 </body>
 </html>
