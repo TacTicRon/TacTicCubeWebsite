@@ -356,8 +356,53 @@
     line-height: 1;
     font-family: Arial, Helvetica, sans-serif;
   }
-  .cube3d .piece.you { background: #fff; color: #000; border-radius: 5px; }
+  .cube3d .piece.you { background: #fff; color: #000; border-radius: 0; }
   .cube3d .piece.tacoon { background: #000; color: #fff; border-radius: 50%; }
+
+  /* WHOSE PIECE IS IT? (2026-12-11): little miniCubes drawn with plain boxes, like the game */
+  .owner-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem 1.25rem;
+    margin: 1.25rem 0 0.75rem;
+  }
+  .owner-demo .demo-item {
+    width: 10rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #6b6480;
+  }
+  .owner-demo .mc {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 0.5rem;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 4px #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .owner-demo .mc.red { background: #e8262a; }
+  .owner-demo .mc.blue { background: #1f55ff; }
+  .owner-demo .mc.green { background: #22c93a; }
+  .owner-demo .mc-shape {
+    width: 74%;
+    height: 74%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 900 36px/1 Arial, Helvetica, sans-serif;
+  }
+  .owner-demo .mc-shape.mc-you { background: #fff; color: #000; border-radius: 0; }
+  .owner-demo .mc-shape.mc-tacoon { background: #000; color: #fff; border-radius: 50%; }
+  .owner-demo .demo-arrow {
+    align-self: center;
+    margin-bottom: 1.75rem;
+    font-size: 1.6rem;
+    color: #6b6480;
+  }
   .try-legend { font-size: 0.9rem; color: #6b6480; margin-top: 0.4rem; }
   @media (max-width: 480px) {
     .cube-stage { --s: 46px; }
@@ -438,7 +483,7 @@
     width: 30px; height: 30px;
     background: #fff;
     border: 2px solid #1f1a2e;
-    border-radius: 3px;
+    border-radius: 0;
   }
   .tile .ai {
     width: 30px; height: 30px;
@@ -527,6 +572,16 @@
     text-decoration: none;
   }
   .cta a.button:hover { background: var(--yellow); color: var(--ink); }
+
+  /* Bigger black circles (Ron, 2026-12-11): a circle covers less of its box than a square, so
+     Tacoon's circles are drawn ~13% wider to look the same size as the white squares, like the game. */
+  .cube3d .piece.tacoon { width: 88%; height: 88%; }
+  .owner-demo .mc-shape.mc-tacoon { width: 84%; height: 84%; }
+  .tile .ai { width: 34px; height: 34px; }
+  .push-key .tile .ai { width: 16px; height: 16px; }
+  @media (max-width: 480px) {
+    .tile .ai { width: 18px; height: 18px; }
+  }
 </style>
 </head>
 <body>
@@ -583,9 +638,15 @@
       <li>Your pieces are <strong>white squares</strong>.</li>
       <li>Tacoon's pieces are <strong>black circles</strong>.</li>
     </ul>
+    <div class="owner-demo">
+      <div class="demo-item"><div class="mc red" role="img" aria-label="A red miniCube with a white square and a black letter F"><div class="mc-shape mc-you">F</div></div><strong>Yours:</strong> a white square with a black letter.</div>
+      <div class="demo-item"><div class="mc blue" role="img" aria-label="A blue miniCube with a black circle and a white letter B"><div class="mc-shape mc-tacoon">B</div></div><strong>Tacoon's:</strong> a black circle with a white letter.</div>
+      <div class="demo-item"><div class="mc green" role="img" aria-label="A plain green miniCube with nothing on it"></div><strong>Nobody's yet:</strong> a plain miniCube with no shape.</div>
+    </div>
+    <div class="tip"><strong>Shapes, not colors:</strong> The <strong>shape</strong> tells you whose piece it is. The red, blue, green and other colors only tell you which side of the big cube you're looking at. They don't belong to anybody.</div>
     <figure class="shot" id="shot-cube">
-      <div class="screen"><img draggable="false" src="/images/how-to-play/cube.png" width="1000" height="637" loading="lazy" alt="A TacTic WordFun match. The big cube sits in the middle. Captain Cupcake's goal word FUN is at the top left, and Tacoon's goal word BEE is at the top right."></div>
-      <figcaption>Captain Cupcake's goal word is FUN (top left). Tacoon is trying to spell BEE (top right).</figcaption>
+      <div class="screen"><img draggable="false" src="/images/how-to-play/cube.png" width="1000" height="637" loading="lazy" alt="A TacTic WordFun match. The big cube sits in the middle. Cupcake's goal word FUN is at the top left, and Tacoon's goal word BEE is at the top right."></div>
+      <figcaption>Cupcake's goal word is FUN (top left). Tacoon is trying to spell BEE (top right).</figcaption>
     </figure>
     <p class="back-to-top"><a href="#topics">↑ Back to steps</a></p>
   </section>
@@ -613,13 +674,21 @@
   <section id="move">
     <h2><span class="step-num">3</span>Make a Move</h2>
     <p class="big-idea">Tap a miniCube on the outside of the big cube.</p>
-    <p>The miniCube you tapped glows, and its whole line gives a little shove in, so you can see exactly where your piece will go. Then a box pops up:</p>
+    <p>Its whole line gives a little shove in, so you can see exactly where you're playing. At the same time, a <strong>brand-new miniCube</strong> flies in and waits right outside the one you tapped. It shows only your <strong>white square</strong>, with nothing on it yet. That's your new piece!</p>
+    <p>Then a box pops up so you can choose what goes on your square:</p>
     <ul>
-      <li>In <strong>Tic Tac Toe 3D</strong>, the box shows just your own piece. You always play <strong>X</strong>. Tap the X to slide it in.</li>
-      <li>In the word and math games, the box shows letters, numbers, or signs. Pick the one you want to slide in.</li>
-      <li>Tapped the wrong miniCube? In every game, tap <strong>Cancel</strong>. The line slides back, and you can tap a different miniCube.</li>
+      <li>In <strong>Tic Tac Toe 3D</strong>, the box shows just your own piece. You always play <strong>X</strong>. Tap the X.</li>
+      <li>In the word and math games, the box shows letters, numbers, or signs. Pick the one you want.</li>
+      <li>Tapped the wrong miniCube? In every game, tap <strong>Cancel</strong>. Your blank square flies away, the line slides back, and you can tap a different miniCube.</li>
     </ul>
-    <p>When it's Tacoon's turn, his miniCube glows and its line shoves in too, so you can see where he's playing before his piece slides in.</p>
+    <div class="owner-demo">
+      <div class="demo-item"><div class="mc red" role="img" aria-label="A miniCube with a blank white square"><div class="mc-shape mc-you"></div></div><strong>1.</strong> Your new miniCube arrives with a blank white square.</div>
+      <div class="demo-arrow" aria-hidden="true">&rarr;</div>
+      <div class="demo-item"><div class="mc red" role="img" aria-label="The same miniCube with the letter F on the white square"><div class="mc-shape mc-you">F</div></div><strong>2.</strong> Your letter is painted on your square.</div>
+      <div class="demo-arrow" aria-hidden="true">&rarr;</div>
+      <div class="demo-item"><div class="mc red" role="img" aria-label="The miniCube with F, now inside the big cube"><div class="mc-shape mc-you">F</div></div><strong>3.</strong> It slides in and pushes the line.</div>
+    </div>
+    <p>When it's Tacoon's turn, his line shoves in and his new miniCube flies in showing his <strong>black circle</strong>. Then his letter is painted on, and he pushes it in. You always see whose piece is coming before it moves.</p>
     <figure class="shot" id="shot-move">
       <div class="screen"><img draggable="false" src="/images/how-to-play/move.png" width="1000" height="637" loading="lazy" alt="A box of letters A to Z beside the cube, with a Cancel button at the bottom."></div>
       <figcaption>In TacTic WordFun, a box of letters pops up. Pick one, or tap Cancel.</figcaption>
@@ -699,8 +768,8 @@
     </ul>
     <p>Your goal can read from either end of the line. When you win, the winning line lights up.</p>
     <figure class="shot" id="shot-win">
-      <div class="screen"><img draggable="false" src="/images/how-to-play/win.png" width="1000" height="637" loading="lazy" alt="F, U and N in a straight row on the cube. The box says Captain Cupcake wins!"></div>
-      <figcaption>F-U-N in a straight line. Captain Cupcake wins!</figcaption>
+      <div class="screen"><img draggable="false" src="/images/how-to-play/win.png" width="1000" height="637" loading="lazy" alt="F, U and N in a straight row on the cube. The box says Cupcake wins!"></div>
+      <figcaption>F-U-N in a straight line. Cupcake wins!</figcaption>
     </figure>
     <div class="tip"><strong>Watch Tacoon!</strong> He's building his goal too. Sometimes the best move is one that blocks his line or pushes his piece out.</div>
     <p class="back-to-top"><a href="#topics">↑ Back to steps</a></p>
