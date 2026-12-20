@@ -531,6 +531,27 @@
     background: #fff;
   }
   .mode-card h3 { margin-top: 0; }
+
+  /* GROWTH LEVELS (2026-12-20): a ladder, easiest at the top; the green bar grows with each level */
+  .growth-ladder { list-style: none; padding: 0; margin: 1.25rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .growth-ladder li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.25rem 1rem;
+    align-items: start;
+    border: 2px solid #ece7f7;
+    border-radius: 14px;
+    padding: 0.85rem 1.1rem;
+    margin: 0;
+  }
+  .growth-ladder .level-name { font-weight: 700; color: var(--ink); }
+  .growth-ladder .level-bar { display: flex; gap: 3px; margin-top: 0.35rem; }
+  .growth-ladder .level-bar span { width: 1.1rem; height: 0.45rem; border-radius: 3px; background: #ece7f7; }
+  .growth-ladder .level-bar span.on { background: var(--green); }
+  .growth-ladder p { margin: 0; font-size: 1rem; }
+  @media (max-width: 480px) {
+    .growth-ladder li { grid-template-columns: 1fr; }
+  }
   .mode-card p { margin: 0.35rem 0 0; font-size: 1rem; }
   .goal-tiles { display: flex; gap: 0.3rem; margin-top: 0.6rem; flex-wrap: wrap; }
   .goal-tiles span {
@@ -624,7 +645,8 @@
       <li><a href="#not-yet">5. Not Yet!</a></li>
       <li><a href="#win">6. Win!</a></li>
       <li><a href="#games">7. The Games</a></li>
-      <li><a href="#ending">8. Ending a Match</a></li>
+      <li><a href="#growth-levels">8. Growth Levels</a></li>
+      <li><a href="#ending">9. Ending a Match</a></li>
       <li><a href="#grown-ups">For Grown-Ups</a></li>
     </ul>
   </nav>
@@ -813,8 +835,42 @@
     <p class="back-to-top"><a href="#topics">↑ Back to steps</a></p>
   </section>
 
+  <section id="growth-levels">
+    <h2><span class="step-num">8</span>Growth Levels</h2>
+    <p class="big-idea">The Growth Level is how tricky Tacoon is.</p>
+    <p>When you play Tacoon, you pick his <strong>Growth Level</strong> on the New Match screen. There are five, from easiest to hardest:</p>
+    <ol class="growth-ladder">
+      <li>
+        <div><span class="level-name">Seedling</span><div class="level-bar" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div></div>
+        <p>Just starting out. He works on his own goal and doesn't try to stop yours. He often makes silly moves, and sometimes he even misses a chance to win.</p>
+      </li>
+      <li>
+        <div><span class="level-name">Sprout</span><div class="level-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div></div>
+        <p>Starting to pay attention. Sometimes he blocks you when you're about to win. He still makes silly moves now and then, and he can still miss a win.</p>
+      </li>
+      <li>
+        <div><span class="level-name">Sapling</span><div class="level-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div></div>
+        <p>Getting careful. He always blocks you when you're one move from winning, and he picks safe moves. Silly moves are rare.</p>
+      </li>
+      <li>
+        <div><span class="level-name">TreeTop</span><div class="level-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div></div>
+        <p>Hard to fool. He plays like Sapling and almost never makes a silly move. Sometimes he mixes up his moves to keep you guessing.</p>
+      </li>
+      <li>
+        <div><span class="level-name">Forest</span><div class="level-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div></div>
+        <p>Tacoon at his best. He never makes a silly move, always blocks, and tries to set up two ways to win at once, so you can only stop one.</p>
+      </li>
+    </ol>
+    <p>Start at Seedling. When you're winning a lot, move up a level. Every level teaches you something new.</p>
+    <h3>Playing another person? There's no Growth Level.</h3>
+    <p>Growth Levels are only for Tacoon. When you play another person, there's nothing to pick, because you're not playing the computer.</p>
+    <p>Every person has their own growth level, and it's simply how good they are at TacTicCube: how well they think ahead, block your moves and set traps. A grown-up who has played a lot might be like a Forest. A brand-new player might be more like a Seedling.</p>
+    <div class="tip"><strong>Keep growing!</strong> The more you play, against Tacoon or a person, the higher your own growth level gets.</div>
+    <p class="back-to-top"><a href="#topics">↑ Back to steps</a></p>
+  </section>
+
   <section id="ending">
-    <h2><span class="step-num">8</span>Ending a Match</h2>
+    <h2><span class="step-num">9</span>Ending a Match</h2>
     <ul>
       <li><strong>Win:</strong> build your goal in a line first.</li>
       <li><strong>Draw (a tie):</strong> each match has a move limit. Near the end a <strong>Hurry!</strong> countdown shows how many moves are left. If nobody wins in time, it's a draw. It's also a draw if one move finishes both players' goals at the same time.</li>
@@ -827,7 +883,7 @@
   <section id="grown-ups" class="grownups">
     <h2>For Grown-Ups</h2>
     <p><strong>The first match teaches itself.</strong> A new player's first match shows on-screen hints for spinning the cube and making a move. Tic Tac Toe 3D is picked for them to start, but they can choose any game. It's a great one to sit beside your child for.</p>
-    <p><strong>Difficulty grows with your child.</strong> Tacoon has five growth levels: Seedling, Sprout, Sapling, TreeTop, and Forest. Start low and move up as wins come easier.</p>
+    <p><strong>Difficulty grows with your child.</strong> Tacoon has five <a href="#growth-levels">growth levels</a>: Seedling, Sprout, Sapling, TreeTop, and Forest. Start low and move up as wins come easier. Growth levels only apply when playing Tacoon. Against another person, the challenge is simply how well that person plays.</p>
     <p><strong>The math is real practice.</strong> In the math games, kids choose their own problem and must solve it correctly before the match starts. If they get it wrong, the game shows a counting or step-by-step hint.</p>
     <p><strong>Bigger cubes.</strong> The free version plays on the 3×3×3 cube. Pro adds the 4×4×4 and 5×5×5 cubes for longer words and bigger problems.</p>
     <p>More questions? See our <a href="/faq">Q&amp;A</a> or the <a href="/kids-safety">Parent's Guide</a>.</p>
