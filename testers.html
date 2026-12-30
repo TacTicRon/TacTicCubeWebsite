@@ -291,23 +291,35 @@
 
 <main>
   <p class="lead">Thank you for testing TacTicCube! Before you send us a question or a problem, please look here first. If someone already asked it, the answer is below.</p>
-  <p class="version">For beta version 0.1.0 &middot; Updated December 24, 2026</p>
+  <p class="version">For beta version 0.2.0 on TestFlight (iPhone, iPad and Mac) &middot; Updated December 30, 2026</p>
+
+  <section class="callout" aria-labelledby="get">
+    <h2 id="get">How to get TacTicCube</h2>
+    <p>TacTicCube testing is on <b>iPhone and iPad</b> (and Macs with an Apple chip), through Apple's free <b>TestFlight</b> app.</p>
+    <ol>
+      <li>On your iPhone or iPad, tap the <b>TestFlight link</b> Ron sent you.</li>
+      <li>If it asks, get the free <b>TestFlight</b> app (blue propeller icon) from the App Store, then tap the link again.</li>
+      <li>Tap <b>Accept</b>, then <b>Install</b>. TacTicCube appears on your Home Screen with a small orange dot beside its name.</li>
+    </ol>
+    <p>Each person taps the link on their own iPhone or iPad. New test versions install by themselves.</p>
+  </section>
 
   <section class="callout" aria-labelledby="send">
     <h2 id="send">How to report a problem</h2>
     <ol>
       <li>Check the <b>Known problems</b> and <b>Questions</b> below. If it's there, we already know.</li>
-      <li><b>Take a picture of the screen</b> right when the problem shows (see below). If something moves wrong, take two or three pictures in a row.</li>
-      <li><b>Write down what happened</b>, using the checklist below.</li>
-      <li><b>Send it</b>: email your notes and pictures to <b>support@tacticcubegame.com</b>, or use our <a href="/contact">Contact Us form</a>. Once TacTicCube is on TestFlight, iPhone and iPad testers can instead take a screenshot and tap <b>Share Beta Feedback</b>.</li>
+      <li><b>Take a picture of the screen</b> in the game right when the problem shows (see below).</li>
+      <li>Open the <b>TestFlight</b> app, tap <b>TacTicCube</b>, then tap <b>Send Beta Feedback</b>.</li>
+      <li>Tap <b>Include Screenshot</b> and pick your picture (or <b>Don't Include Screenshot</b> to send words only).</li>
+      <li><b>Start your note with your name</b>, then say what happened, using the checklist below. Tap <b>Submit</b>.</li>
     </ol>
+    <p>No TestFlight? Email your notes and pictures to <b>support@tacticcubegame.com</b>, or use our <a href="/contact">Contact Us form</a>.</p>
     <p>Please don't include a child's real name, school, or photos in feedback.</p>
   </section>
 
   <section class="callout" aria-labelledby="pictures">
     <h2 id="pictures">How to take a picture of the screen</h2>
     <ul>
-      <li><b>Windows (test version):</b> press <b>Ctrl + Alt + S</b> while TacTicCube is open. The game shows <b>"Picture saved!"</b>. The pictures go into a folder called <b>Screenshots</b>, in the same folder as TacTicCube.exe. To find it: right-click your TacTicCube desktop shortcut, choose <b>Open file location</b>, then open <b>Screenshots</b>.</li>
       <li><b>Mac:</b> press <b>Shift + Command + 4</b>, then press the <b>Space bar</b>, then click the TacTicCube window. The picture appears on your <b>Desktop</b>.</li>
       <li><b>iPhone or iPad without a Home button:</b> quickly press the <b>side (or top) button and the volume-up button</b> together. The picture goes into the <b>Photos</b> app.</li>
       <li><b>iPhone or iPad with a Home button:</b> quickly press the <b>side (or top) button and the Home button</b> together. The picture goes into <b>Photos</b>.</li>
@@ -318,7 +330,7 @@
     <h2 id="checklist">What to tell us</h2>
     <p>The more of these you include, the faster we can fix it:</p>
     <ol>
-      <li><b>Device:</b> Windows PC, Mac, iPhone or iPad (and which model, if you know).</li>
+      <li><b>Device:</b> iPhone, iPad or Mac (and which model, if you know). TestFlight adds this for you.</li>
       <li><b>Version number:</b> it's at the bottom of <b>Settings</b> in the game.</li>
       <li><b>Which game:</b> for example Sum-It-Up, TakeAway, MathemaTic, WordFun or Tic Tac Toe 3D.</li>
       <li><b>Cube size and opponent:</b> for example 3x3x3 against Tacoon on Seedling, or Two players.</li>
@@ -326,7 +338,7 @@
       <li><b>What you expected</b> to happen.</li>
       <li><b>What happened instead.</b></li>
       <li><b>Does it happen again</b> if you do the same thing?</li>
-      <li><b>Your pictures,</b> attached to the email.</li>
+      <li><b>Your picture,</b> added with Include Screenshot.</li>
     </ol>
   </section>
 
@@ -350,9 +362,19 @@
         <p>Joining a class and teacher reports are planned for a later version.</p>
       </li>
       <li class="issue">
+        <span class="pill done">Fixed in the next version</span>
+        <h3>Too many dots on the very first match</h3>
+        <p>On a brand-new install, the first match shows a sliding white dot, a still white dot over the "Drag..." message, and a gold dot that stays on one miniCube when you turn the cube. The next test version removes the still white dot, makes the cube turn along with the sliding dot, and hides the gold dot once you drag the cube.</p>
+      </li>
+      <li class="issue">
+        <span class="pill done">Fixed in the next version</span>
+        <h3>Typing in a name box erases the whole name</h3>
+        <p>Tapping the Nickname box selects the whole name without showing it, so the first key erases it. The next test version puts a clear blinking cursor where you tap instead.</p>
+      </li>
+      <li class="issue">
         <span class="pill done">On purpose</span>
-        <h3>Windows test versions stop after 90 days</h3>
-        <p>Each Windows test version works for 90 days. In the last 14 days the game reminds you, and we'll send a newer version before then. Your saved matches stay safe when you install it. (On iPhone and iPad, TestFlight works the same way.)</p>
+        <h3>Test versions stop after 90 days</h3>
+        <p>Each TestFlight test version works for 90 days. Newer versions arrive before then and install by themselves. Your saved matches stay safe.</p>
       </li>
     </ul>
   </section>
@@ -364,6 +386,7 @@
       <input id="faq-search" type="search" placeholder="Try: draw, zero, End Match" autocomplete="off">
     </div>
     <div class="faq" id="faq">
+      <details><summary>Is there a Windows or Android version?</summary><div class="answer"><p>Not for testing right now. Testing is on iPhone, iPad and Apple-chip Macs through TestFlight. A Windows or Android version may come later.</p></div></details>
       <details><summary>Who is Tacoon?</summary><div class="answer"><p><b>Tacoon</b> is the computer player you play against: a cheeky raccoon who loves a good game. He's a good sport, too. Win, lose or draw, he'll have something friendly to say at the end of the match. (In earlier test versions he was called the A.I.)</p></div></details>
       <details><summary>How do I win?</summary><div class="answer"><p>Be the first to build your <b>goal</b> in a straight row of your own miniCubes. The row can go across, up and down, or straight through the cube. Your goal shows on your player card at the top of the screen.</p><p>Only your own pieces count. You can't use the other player's pieces to finish your goal.</p></div></details>
       <details><summary>Why did my miniCube push the others?</summary><div class="answer"><p>That's the TacTicCube twist. When you put a miniCube in, it slides into the cube and pushes that whole row along one space. The piece at the far end can be pushed out. Use pushes to finish your goal, or to break up the other player's!</p></div></details>
